@@ -1,0 +1,57 @@
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let task = input.value;
+
+    if (task === "") {
+        alert("Please enter a task");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerText = task;
+
+    li.onclick = function() {
+        li.style.textDecoration = "line-through";
+    };
+
+    let deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+
+    deleteBtn.onclick = function(event) {
+        event.stopPropagation();
+        li.remove();
+        localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+    };
+
+    li.appendChild(deleteBtn);
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+    localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+}
+window.onload = function() {
+    let savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+        document.getElementById("taskList").innerHTML = savedTasks;
+    }
+
+    let items = document.querySelectorAll("#taskList li");
+
+    items.forEach(function(li) {
+        li.onclick = function() {
+            li.style.textDecoration = "line-through";
+            localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+        };
+
+        let deleteBtn = li.querySelector("button");
+
+        deleteBtn.onclick = function(event) {
+            event.stopPropagation();
+            li.remove();
+            localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+        };
+    });
+};
+    
